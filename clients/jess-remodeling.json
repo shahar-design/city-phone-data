@@ -1,0 +1,26 @@
+{
+  "text": [
+    {
+      "find": "Your Area",
+      "replace": "{city}"
+    }
+  ],
+  "numbers": {
+    "656": "(656) 565-5047",
+    "727": "(656) 565-5047"
+  },
+  "default": "656",
+  "fallback": {
+    "813": "656",
+    "352": "656",
+    "863": "656"
+  },
+  "extra": {
+    "Belleair Beach": "727",
+    "Port Richey": "727"
+  },
+  "pools": {
+    "656": "https://backend.leadconnectorhq.com/appengine/loc/ixpgmlvWSkrBji2B9JIh/pool/BrGQNK7OmADlrvS3BkCx/number_pool.js",
+    "727": "https://backend.leadconnectorhq.com/appengine/loc/ixpgmlvWSkrBji2B9JIh/pool/x9y7cqotqyBKRqVi6STn/number_pool.js"
+  }
+}
