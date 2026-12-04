@@ -35,6 +35,9 @@
     me.parentNode.insertBefore(s, me.nextSibling);
     return;
   }
+  // Run once per page, even if the page carries this line and Script Manager adds it too.
+  if (window.__sbCityRan) return;
+  window.__sbCityRan = true;
   var BASE = me.src.replace(/city\.js(\?.*)?$/, '');
   var CLIENT = me.getAttribute('data-client');
   var VER = (me.src.split('?')[1] || '');
