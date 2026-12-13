@@ -1,0 +1,9 @@
+{
+  "text": [
+    {
+      "find": "Emergency Locksmith",
+      "replace": "{city} Locksmith"
+    }
+  ],
+  "fit": true
+}
