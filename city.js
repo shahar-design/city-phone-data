@@ -22,6 +22,8 @@
 //   "fit":      true                   "max_len": 40  (longer names keep the page text)
 //   "numbers":  {"413": "(413) 475-9824"}   "default": "413"   "fallback": {"774": "508"}
 //   "extra":    {"Preston": "425"}     city name -> area code     "pools": {"413": "https://.../number_pool.js"}
+//   "source_pools": {"chatgpt": {"413": "https://.../number_pool.js"}}   visitors with ?utm_source=chatgpt get
+//               these pools instead (kept for the whole visit). ?area=508 picks the area when the ad sends no place.
 (function () {
   var me = document.currentScript ||
     [].slice.call(document.querySelectorAll('script[src*="city.js"]')).pop();
@@ -43,6 +45,10 @@
   var VER = (me.src.split('?')[1] || '');
   var params = new URLSearchParams(window.location.search);
   var KEY = 'sb_city';
+  // Ad source (utm_source) and forced area (?area=) last for the whole visit, so later pages keep the same pool.
+  function keep(k, v) { try { if (v) sessionStorage.setItem(k, v); else v = sessionStorage.getItem(k) || ''; } catch (e) {} return v || ''; }
+  var SRC = keep('sb_src', (params.get('utm_source') || '').toLowerCase().trim());
+  var AREA = keep('sb_area', (params.get('area') || '').replace(/\D/g, '').slice(0, 3));
 
   function getJSON(path, fresh) {
     // fresh: re-check with the CDN on every visit (settings change; the CDN tells browsers to keep files 7 days).
@@ -84,7 +90,8 @@
     var done = false, poolLoaded = false;
 
     function loadPool(code) {
-      var src = CFG.pools && CFG.pools[code];
+      var set = (CFG.source_pools && CFG.source_pools[SRC]) || CFG.pools || {};
+      var src = set[code] || (CFG.pools && CFG.pools[code]);
       if (!src || poolLoaded) return;
       poolLoaded = true;
       [src, 'https://backend.leadconnectorhq.com/appengine/js/user_session.js'].forEach(function (u) {
@@ -193,7 +200,7 @@
       try { if (hit) sessionStorage.setItem(KEY, JSON.stringify(hit)); } catch (e) {}
       ready(function () {
         if (hit) apply(hit);
-        if (CFG.numbers) loadPool(hit && CFG.numbers[hit.code] ? hit.code : CFG.default);
+        if (CFG.numbers) loadPool(CFG.numbers[AREA] ? AREA : hit && CFG.numbers[hit.code] ? hit.code : CFG.default);
       });
     }
 
