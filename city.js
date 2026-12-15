@@ -24,7 +24,9 @@
 //   "extra":    {"Preston": "425"}     city name -> area code     "pools": {"413": "https://.../number_pool.js"}
 //   "source_pools": {"chatgpt": {"413": "https://.../number_pool.js"}}   visitors with ?utm_source=chatgpt get
 //               these pools instead (kept for the whole visit). ?area=508 picks the area when the ad sends no place.
-//   "phone_paths": ["/714"]            numbers + pools run only on these pages; the client's other pages get text only
+//   "pages": {"/714": {numbers, default, fallback, extra, pools}}   a page's own phone settings; the client's
+//               other pages get text only. "area_param": "phone": when the city's area code has no number, use the
+//               code the ad link carries (?phone=831) before the default.
 (function () {
   var me = document.currentScript ||
     [].slice.call(document.querySelectorAll('script[src*="city.js"]')).pop();
@@ -88,9 +90,13 @@
   }
 
   cfgP.then(function (CFG) {
-    if (CFG.phone_paths && !CFG.phone_paths.some(function (p) {
-      return (window.location.pathname + '/').indexOf(p + '/') === 0;
-    })) delete CFG.numbers;
+    Object.keys(CFG.pages || {}).forEach(function (p) {
+      if ((window.location.pathname + '/').indexOf(p + '/') === 0)
+        Object.keys(CFG.pages[p]).forEach(function (k) { CFG[k] = CFG.pages[p][k]; });
+    });
+    // Area code in the ad link (?phone=831), kept for the whole visit.
+    var linkArea = CFG.area_param ? keep('sb_link_area', (params.get(CFG.area_param) || '').replace(/\D/g, '').slice(0, 3)) : '';
+    if (CFG.numbers && CFG.numbers[linkArea]) CFG.default = linkArea;
     var done = false, poolLoaded = false;
 
     function loadPool(code) {

@@ -13,20 +13,33 @@
     "CA"
   ],
   "max_len": 13,
-  "phone_paths": [
-    "/714"
-  ],
-  "numbers": {
-    "949": "(949) 649-4956",
-    "657": "(949) 649-4956"
-  },
-  "default": "949",
-  "fallback": {
-    "714": "657",
-    "562": "657"
-  },
-  "pools": {
-    "949": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/Iy63KoSrlPBXty5G7vFI/number_pool.js",
-    "657": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/FRcT1c3I8aV2IbkpFJf8/number_pool.js"
+  "pages": {
+    "/714": {
+      "numbers": {
+        "949": "(949) 649-4956",
+        "657": "(949) 649-4956"
+      },
+      "default": "949",
+      "fallback": {
+        "714": "657",
+        "562": "657"
+      },
+      "pools": {
+        "949": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/Iy63KoSrlPBXty5G7vFI/number_pool.js",
+        "657": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/FRcT1c3I8aV2IbkpFJf8/number_pool.js"
+      }
+    },
+    "/ppc": {
+      "numbers": {
+        "650": "(866) 647-9836",
+        "831": "(866) 647-9836"
+      },
+      "default": "650",
+      "area_param": "phone",
+      "pools": {
+        "650": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/hq4qstU35gRGYZ5tyLsJ/number_pool.js",
+        "831": "https://backend.leadconnectorhq.com/appengine/loc/OHNrsCmMrSTeFIt8iVc5/pool/pttfzG0FMqSGLMiNQ9Uu/number_pool.js"
+      }
+    }
   }
 }
