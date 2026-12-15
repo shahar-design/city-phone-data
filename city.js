@@ -24,6 +24,7 @@
 //   "extra":    {"Preston": "425"}     city name -> area code     "pools": {"413": "https://.../number_pool.js"}
 //   "source_pools": {"chatgpt": {"413": "https://.../number_pool.js"}}   visitors with ?utm_source=chatgpt get
 //               these pools instead (kept for the whole visit). ?area=508 picks the area when the ad sends no place.
+//   "phone_paths": ["/714"]            numbers + pools run only on these pages; the client's other pages get text only
 (function () {
   var me = document.currentScript ||
     [].slice.call(document.querySelectorAll('script[src*="city.js"]')).pop();
@@ -87,6 +88,9 @@
   }
 
   cfgP.then(function (CFG) {
+    if (CFG.phone_paths && !CFG.phone_paths.some(function (p) {
+      return (window.location.pathname + '/').indexOf(p + '/') === 0;
+    })) delete CFG.numbers;
     var done = false, poolLoaded = false;
 
     function loadPool(code) {
